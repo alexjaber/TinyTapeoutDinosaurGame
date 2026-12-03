@@ -29,8 +29,7 @@ module DinosaurGame #(
 
     wire spawn_obstacle = (obstacle_row[1:0] == 2'b00) && (random_state[1:0] == 2'b11);
 
-    // TODO: ponder on the jump state junk and think about why it dont work 
-    wire jump_state = jump_detection[1] & ~jump_detection[2];
+    wire jump_state = jump_detection[0] & ~jump_detection[1];
     wire in_air = jump_duration[1] || jump_duration[2]; 
     wire [7:0] obstacle_row_next = {obstacle_row[6:0], spawn_obstacle};
     wire scan_tick = (scan_counter >= CYCLES_SCAN_TICK - 1);

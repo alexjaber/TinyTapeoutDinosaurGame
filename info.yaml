@@ -25,13 +25,13 @@ project:
 pinout:
   # Inputs
   ui[0]: "Jump Input"
-  ui[1]: "Seed bit 0"
-  ui[2]: "Seed bit 1"
-  ui[3]: "Seed bit 2"
-  ui[4]: "Seed bit 3"
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[1]: ""
+  ui[2]: ""
+  ui[3]: ""
+  ui[4]: "Seed bit 0"
+  ui[5]: "Seed bit 1"
+  ui[6]: "Seed bit 2"
+  ui[7]: "Seed bit 3"
 
   # Outputs
   uo[0]: "Row 0"
