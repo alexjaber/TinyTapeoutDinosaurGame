@@ -29,7 +29,7 @@ module DinosaurGame #(
 
     wire spawn_obstacle = (obstacle_row[1:0] == 2'b00) && (random_state[1:0] == 2'b11);
 
-    wire jump_state = jump_detection[0] & ~jump_detection[1];
+    wire jump_state = jump_detection[2] & ~jump_detection[1];
     wire in_air = jump_duration[1] || jump_duration[2]; 
     wire [7:0] obstacle_row_next = {obstacle_row[6:0], spawn_obstacle};
     wire scan_tick = (scan_counter >= CYCLES_SCAN_TICK - 1);
@@ -45,7 +45,7 @@ module DinosaurGame #(
             game_counter   <= 0;
             scan_row       <= 2'd0;
             obstacle_row   <= 8'd0;
-            jump_duration  <= 2'd0;
+            jump_duration  <= 3'd0;
             jump_detection <= 3'b000;
             game_over      <= 1'b0;
             random_state   <= {(seed ^ 4'b1111), ~(seed ^ 4'b1111)};   // never all zeros  
